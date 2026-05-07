@@ -1,0 +1,12 @@
+.star-rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star-filled {
+  fill: var(--star-color);
+}
+
+.star-empty {
+  fill: var(--star-empty);
+}

@@ -1,0 +1,267 @@
+/* Portaled to document.body so position:fixed is not trapped by navbar transform */
+
+.profile-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2099;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(15, 23, 42, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile-popover {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18), 0 8px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Desktop / wide: anchored under avatar (top/left/width from inline style) */
+.profile-popover--dropdown {
+  position: fixed;
+  z-index: 2100;
+  max-height: min(85dvh, 85vh, 720px);
+}
+
+/* Phone: full-width bottom sheet relative to viewport */
+.profile-popover--sheet {
+  position: fixed;
+  z-index: 2100;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  top: auto;
+  width: auto;
+  max-height: min(92dvh, calc(100vh - 24px), calc(100dvh - 24px));
+}
+
+.profile-popover-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: inherit;
+  overflow: hidden;
+}
+
+.profile-popover-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  flex-shrink: 0;
+  background: #fafafa;
+}
+
+.profile-popover-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.profile-popover-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.profile-popover-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.profile-popover-loading {
+  padding: 32px 20px;
+}
+
+.profile-popover--dropdown .profile-popover-card {
+  max-height: calc(min(85dvh, 85vh, 720px) - 58px);
+}
+
+.profile-popover--sheet .profile-popover-card {
+  max-height: calc(min(92dvh, 100vh, 100dvh) - 24px - 58px);
+}
+
+.profile-popover-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  flex: 1;
+}
+
+.profile-popover-card .profile-header {
+  padding: 16px 16px 12px;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.profile-popover-card .profile-name {
+  font-size: 1.2rem;
+  word-break: break-word;
+}
+
+.profile-popover-card .profile-edit-btn {
+  flex-shrink: 0;
+}
+
+.profile-popover-card .profile-success,
+.profile-popover-card .profile-error {
+  margin: 0 16px 0;
+  flex-shrink: 0;
+}
+
+.profile-popover-card .profile-details {
+  padding: 0 16px 16px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.profile-popover-card .profile-form.profile-form--popover {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+}
+
+.profile-popover-card .profile-form-grid--popover {
+  padding: 12px 16px 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.profile-popover-form-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e8ecf1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92), #fff);
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.profile-popover-btn-secondary,
+.profile-popover-btn-primary {
+  min-height: 44px;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-size: 0.9rem;
+}
+
+.profile-popover-btn-primary {
+  flex: 1;
+  max-width: 220px;
+}
+
+.profile-popover-btn-secondary {
+  min-width: 96px;
+}
+
+/* Sheet: single column + stacked actions */
+.profile-popover--sheet .profile-popover-card .profile-form-grid--popover {
+  grid-template-columns: 1fr;
+}
+
+.profile-popover--sheet .profile-popover-card .profile-grid {
+  grid-template-columns: 1fr;
+}
+
+.profile-popover--sheet .profile-popover-card .profile-header {
+  flex-wrap: wrap;
+}
+
+.profile-popover--sheet .profile-popover-card .profile-edit-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.profile-popover--sheet .profile-popover-form-actions {
+  flex-direction: column-reverse;
+  gap: 10px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.profile-popover--sheet .profile-popover-btn-primary,
+.profile-popover--sheet .profile-popover-btn-secondary {
+  max-width: none;
+  width: 100%;
+  justify-content: center;
+}
+
+.profile-popover--sheet .profile-popover-btn-primary {
+  font-weight: 700;
+}
+
+.profile-popover--sheet .profile-popover-card .profile-form-field input {
+  font-size: 16px;
+}
+
+/* Narrow desktop / tablet: single column form */
+@media (max-width: 768px) {
+  .profile-popover--dropdown .profile-popover-card .profile-form-grid--popover {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-popover--dropdown .profile-popover-card .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-popover--sheet {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    border-radius: 14px;
+  }
+
+  .profile-popover-toolbar {
+    padding: 12px 12px;
+  }
+
+  .profile-popover-card .profile-header {
+    padding: 12px 12px 10px;
+  }
+
+  .profile-popover-card .profile-form-grid--popover {
+    padding: 10px 12px 6px;
+  }
+
+  .profile-popover-card .profile-details {
+    padding: 0 12px 12px;
+  }
+}

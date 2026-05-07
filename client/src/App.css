@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #4318FF;
+  --primary-light: #F0EDFF;
+  --navy: #1B2559;
+  --text-primary: #2B3674;
+  --text-secondary: #A3AED0;
+  --bg: #F4F7FE;
+  --white: #FFFFFF;
+  --star-color: #FFB547;
+  --star-empty: #E0E5F2;
+  --success: #05CD99;
+  --success-light: #E6FBF5;
+  --border: #E9EDF7;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.main-content {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 77px 24px 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 76px 16px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 72px 12px 16px;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

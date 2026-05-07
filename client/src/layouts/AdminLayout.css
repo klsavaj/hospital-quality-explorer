@@ -1,0 +1,25 @@
+.admin-wrapper {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.admin-content {
+  padding: 32px;
+  padding-top: 109px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 16px;
+    padding-top: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-content {
+    padding: 12px;
+    padding-top: 80px;
+  }
+}
